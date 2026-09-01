@@ -1,0 +1,4 @@
+case_id,initial_concentration_mol_L,rate_constant,reaction_order,final_time_s,steps
+first_order,1.0,0.01,1,500,100
+second_order,1.0,0.01,2,500,100
+zero_order,1.0,0.001,0,500,100
