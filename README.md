@@ -1,7 +1,11 @@
 # Batch Reactor Simulator
 
 This program reads reactor cases, calculates concentration and conversion over
-time, checks the numerical answer, and saves the results.
+time, checks the numerical answer against analytical solutions, and saves the results.
+
+See the [engineering case study](https://mehnajjimy.com/projects/batch-reactor-simulator/),
+[sample cases](inputs/cases.csv), [validation summary](outputs/summary.csv), and
+[concentration and conversion histories](outputs/reactor_results.csv).
 
 ## Run
 
