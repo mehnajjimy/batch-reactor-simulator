@@ -1,7 +1,8 @@
 # Batch Reactor Simulator
 
-This program reads reactor cases, calculates concentration and conversion over
-time, checks the numerical answer against analytical solutions, and saves the results.
+I built a Python batch reactor simulator for zero-, first-, and second-order kinetics. It integrates concentration over time with SciPy and compares each sampled point with the corresponding closed-form solution.
+
+Across the three supplied 500-second cases, the largest absolute concentration error was 8.3 × 10⁻⁴ mol/L. The outputs include concentration and conversion histories, per-case maximum errors, and a workbook.
 
 See the [engineering case study](https://mehnajjimy.com/projects/batch-reactor-simulator/),
 [sample cases](inputs/cases.csv), [validation summary](outputs/summary.csv), and
