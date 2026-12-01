@@ -7,7 +7,7 @@ This Python program tracks how fast a single chemical reactant is used up inside
 ## Status
 
 - Synthetic examples only: all outputs come from three 500-second rows in `inputs/cases.csv` checked against exact equations, with no measured reactor concentrations.
-- Largest solver difference: across the three runs, the biggest gap from an exact concentration was 0.000830 mol/L (`8.30 × 10⁻⁴` mol/L), in the second-order case.
+- Largest solver difference: with SciPy's default tolerances (relative 10⁻³, absolute 10⁻⁶), the biggest gap from an exact concentration was 0.000830 mol/L (`8.30 × 10⁻⁴` mol/L), in the second-order case. That size reflects the tolerance setting, which I left at its default.
 - First-order run: starting at 1 mol/L, the solver leaves 0.00676 mol/L after 500 seconds, about 99.3% consumed.
 - Zero-order run: starting at 1 mol/L, the solver ends at 0.500 mol/L. Its largest difference from the exact formula, 1.11 × 10⁻¹⁶ mol/L, is at the rounding level of double-precision arithmetic.
 
@@ -56,7 +56,9 @@ Sources: reactor.py, inputs/cases.csv, outputs/summary.csv, outputs/reactor_resu
 
 ### Solver accuracy
 
-Across all three 500-second runs, the largest difference between `solve_ivp` and the analytical solution at any of the 100 saved times was 8.30 × 10⁻⁴ mol/L, in the second-order case. I check every saved time because the largest error can come earlier in the run, not only at 500 seconds. In the zero-order run, the 1.11 × 10⁻¹⁶ mol/L error equals the spacing between adjacent double-precision numbers between 0.5 and 1, so it sits at the rounding level of the computer's arithmetic.
+Across all three 500-second runs, the largest difference between `solve_ivp` and the analytical solution at any of the 100 saved times was 8.30 × 10⁻⁴ mol/L, in the second-order case. The solver ran at SciPy's default tolerances (relative 10⁻³, absolute 10⁻⁶), so this size reflects that setting rather than a limit of the method. I did not test tighter tolerances.
+
+I check every saved time because the largest error can come earlier in the run, not only at 500 seconds. In the zero-order run, the 1.11 × 10⁻¹⁶ mol/L error equals the spacing between adjacent double-precision numbers between 0.5 and 1, so it sits at the rounding level of the computer's arithmetic.
 
 | Reaction order | Final concentration (mol/L) | Maximum absolute error (mol/L) |
 |---|---:|---:|

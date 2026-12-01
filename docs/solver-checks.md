@@ -1,6 +1,6 @@
 # Solver checks
 
-Across all three supplied 500-second runs, the largest difference between SciPy's numerical solver and the exact concentration formula was 0.000830 mol/L (`8.30 × 10⁻⁴` mol/L), occurring in the second-order case. Checking all 100 saved times catches errors in the middle of a run that a final-point check would miss. Back to [README](../README.md).
+Across all three supplied 500-second runs, the largest difference between SciPy's numerical solver and the exact concentration formula was 0.000830 mol/L (`8.30 × 10⁻⁴` mol/L), occurring in the second-order case. That size reflects SciPy's default tolerances (relative 10⁻³, absolute 10⁻⁶), which I left unchanged. Checking all 100 saved times catches errors in the middle of a run that a final-point check would miss. Back to [README](../README.md).
 
 ## What is checked
 
@@ -32,7 +32,7 @@ The zero-order error, `1.11 × 10⁻¹⁶` mol/L, equals the spacing between adj
 
 ## What this does not show
 
-The code prints and saves `max_validation_error_mol_L` without applying a pass or fail cutoff. Whether `8.30 × 10⁻⁴` mol/L is small enough depends on how the curve will be used, and `solve_ivp` runs with SciPy's default tolerances here.
+The code prints and saves `max_validation_error_mol_L` without applying a pass or fail cutoff. Whether `8.30 × 10⁻⁴` mol/L is small enough depends on how the curve will be used, and `solve_ivp` runs with SciPy's default tolerances here (relative 10⁻³, absolute 10⁻⁶). I did not test tighter tolerances.
 
 Matching the exact solution checks how well the numerical solver integrates the chosen equation. Choosing a rate law for a real chemical reaction still requires measured reactor concentrations.
 
